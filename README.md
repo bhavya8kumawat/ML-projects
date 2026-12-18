@@ -1,0 +1,36 @@
+# Machine Learning Projects
+
+Regression projects from my BCA (AI & ML) studies, built with Python, pandas and scikit-learn in Jupyter notebooks. Each folder has its own notebook, dataset, charts and README. All scores are the real outputs in the notebooks.
+
+| Project | What it predicts | Model | Test R² |
+| --- | --- | --- | --- |
+| [Car Price Prediction](car-price-prediction) | Price of a used Ford car | Linear Regression | **0.846** (MAE about £1,375) |
+| [Insurance Cost Prediction](insurance-cost-prediction) | Yearly medical insurance charges | Linear Regression | **0.802** |
+| [House Price Prediction](house-price-prediction) | House sale price | Linear Regression, Lasso | 0.629 (work in progress) |
+
+R² is the share of the variation in the target that the model explains on unseen test data (1.0 would be perfect).
+
+## Highlights
+
+- **Car price:** training and test R² are almost equal (0.842 vs 0.846), so the model generalises well.
+- **Insurance:** smoking status is by far the biggest driver of charges.
+- **House price:** shows the limits of a small feature set and what I plan to try next.
+
+## Tech stack
+
+Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter Notebook
+
+## Run any project
+
+```bash
+git clone https://github.com/bhavya8kumawat/ml-projects.git
+cd ml-projects
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Then open the notebook inside the project folder and run the cells from top to bottom.
+
+## Author
+
+**Bhavya Kumawat**, BCA student specialising in AI & ML. [GitHub](https://github.com/bhavya8kumawat)
