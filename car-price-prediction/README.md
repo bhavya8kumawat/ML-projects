@@ -79,8 +79,8 @@ car-price-prediction/
 ## How to run
 
 ```bash
-git clone https://github.com/bhavya8kumawat/ml-projects.git
-cd ml-projects/car-price-prediction
+git clone https://github.com/bhavya8kumawat/ML-projects.git
+cd ML-projects/car-price-prediction
 pip install -r ../requirements.txt
 jupyter notebook car_price_prediction.ipynb
 ```

@@ -42,7 +42,7 @@ The model explains about 63% of the variation in sale prices. Training and test 
 ## How to run
 
 ```bash
-cd ml-projects/house-price-prediction
+cd ML-projects/house-price-prediction
 pip install -r ../requirements.txt
 jupyter notebook house_price_prediction.ipynb
 ```

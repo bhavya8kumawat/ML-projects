@@ -78,8 +78,8 @@ insurance-cost-prediction/
 ## How to run
 
 ```bash
-git clone https://github.com/bhavya8kumawat/ml-projects.git
-cd ml-projects/insurance-cost-prediction
+git clone https://github.com/bhavya8kumawat/ML-projects.git
+cd ML-projects/insurance-cost-prediction
 pip install -r ../requirements.txt
 jupyter notebook insurance_cost_prediction.ipynb
 ```

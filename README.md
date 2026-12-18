@@ -23,8 +23,8 @@ Python, pandas, NumPy, scikit-learn, Matplotlib, Seaborn, Jupyter Notebook
 ## Run any project
 
 ```bash
-git clone https://github.com/bhavya8kumawat/ml-projects.git
-cd ml-projects
+git clone https://github.com/bhavya8kumawat/ML-projects.git
+cd ML-projects
 pip install -r requirements.txt
 jupyter notebook
 ```
