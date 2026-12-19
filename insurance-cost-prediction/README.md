@@ -35,19 +35,18 @@ No missing values were found.
 1. **Exploration (EDA):** distributions of age, BMI and charges, counts by sex, children and region, box plots for outliers, a correlation heatmap and BMI vs charges coloured by smoking status.
 2. **Cleaning:** removed duplicate rows.
 3. **Encoding:** one-hot encoding for `sex` and `smoker` (model 1); in model 2, `sex` and `smoker` mapped to 0/1 and `region` one-hot encoded.
-4. **Split:** 80% training, 20% testing, `random_state=20`.
-5. **Model:** `LinearRegression` from scikit-learn, trained on two feature sets.
+4. **Feature engineering (model 2):** a new feature `smoker_bmi30` that is 1 when a person smokes **and** has a BMI of 30 or more (obese), otherwise 0.
+5. **Split:** 80% training, 20% testing, `random_state=20`.
+6. **Model:** `LinearRegression` from scikit-learn, trained on two feature sets.
 
 ## Results
 
 | Model | Features | Test R² | Adjusted R² |
 | --- | --- | --- | --- |
-| Model 1 | age, BMI, sex, smoker | **0.802** | 0.797 |
-| Model 2 | all features (age, sex, BMI, children, smoker, region) | about 0.79 * | about 0.79 * |
+| Model 1 | age, BMI, sex, smoker | 0.802 | 0.797 |
+| Model 2 | all features + `smoker_bmi30` interaction | **0.900** | **0.897** |
 
-\* The notebook shows values between 0.787 and 0.797 for model 2 because its cells were run more than once in a different order.
-
-**What this means:** the simpler model explains about 80% of the variation in insurance charges on the test data. Adding children and region did not improve the score.
+**What this means:** the final model explains about 90% of the variation in insurance charges on the test data, up from 80%. The single biggest gain came from the `smoker_bmi30` feature: smokers who are also obese pay far more than either factor alone would suggest, and a plain linear model cannot learn that without help.
 
 **Key finding:** smoking status has the strongest effect on charges. In the chart above, smokers (blue) pay much more at every BMI level, and smokers with a high BMI pay the most.
 
@@ -89,7 +88,7 @@ Run the cells from top to bottom. The notebook reads `insurance.csv` from the sa
 ## Limitations and future improvements
 
 - Charges are right-skewed (a few very high values), which Linear Regression handles poorly. Predicting `log(charges)` could help.
-- The relationship between smoking, BMI and charges is not purely linear. An interaction feature (smoker × BMI) or a tree-based model such as Random Forest would likely score higher.
+- The `smoker_bmi30` feature captured the biggest non-linear effect. A tree-based model such as Random Forest could find other interactions on its own.
 - In model 1 the scaling step is applied after the features are selected, so it does not affect the model. Linear Regression does not need scaling, but this should be cleaned up.
 - Only one random train/test split was used; cross-validation would give a more reliable score.
 

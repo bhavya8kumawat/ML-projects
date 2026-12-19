@@ -5,7 +5,7 @@ Regression projects from my BCA (AI & ML) studies, built with Python, pandas and
 | Project | What it predicts | Model | Test R² |
 | --- | --- | --- | --- |
 | [Car Price Prediction](car-price-prediction) | Price of a used Ford car | Linear Regression | **0.846** (MAE about £1,375) |
-| [Insurance Cost Prediction](insurance-cost-prediction) | Yearly medical insurance charges | Linear Regression | **0.802** |
+| [Insurance Cost Prediction](insurance-cost-prediction) | Yearly medical insurance charges | Linear Regression + interaction feature | **0.900** |
 | [House Price Prediction](house-price-prediction) | House sale price | Linear Regression, Lasso | 0.629 (work in progress) |
 
 R² is the share of the variation in the target that the model explains on unseen test data (1.0 would be perfect).
@@ -13,7 +13,7 @@ R² is the share of the variation in the target that the model explains on unsee
 ## Highlights
 
 - **Car price:** training and test R² are almost equal (0.842 vs 0.846), so the model generalises well.
-- **Insurance:** smoking status is by far the biggest driver of charges.
+- **Insurance:** smoking status is by far the biggest driver of charges. Adding a "smoker and obese" feature lifted R² from 0.802 to 0.900.
 - **House price:** shows the limits of a small feature set and what I plan to try next.
 
 ## Tech stack
