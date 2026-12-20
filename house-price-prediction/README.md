@@ -1,8 +1,10 @@
 # House Price Prediction
 
-Predicting house sale prices from lot size, building type, condition, year built and basement area, using **Linear Regression** and **Lasso** in Python and scikit-learn.
+Predicting house sale prices from lot size, building type, condition, year built and basement area, using **Linear Regression**, **Lasso** and **Gradient Boosting** in Python and scikit-learn.
 
-> Learning project from my BCA (AI & ML) studies. All results below are the actual outputs in the notebook. This model is still a work in progress: it does not reach my 0.80 R² target yet.
+> Learning project from my BCA (AI & ML) studies. All results below are the actual outputs in the notebook.
+
+![Actual vs predicted prices](images/actual-vs-predicted.png)
 
 ## Dataset
 
@@ -16,28 +18,40 @@ Predicting house sale prices from lot size, building type, condition, year built
 
 ## Approach
 
-1. Kept only rows with a known `SalePrice`.
-2. One-hot encoded `MSZoning`, `LotConfig`, `BldgType` and `Exterior1st` (33 input features).
-3. Split 70% training / 30% testing, `random_state=42`.
-4. Trained `LinearRegression`.
-5. Tried `Lasso` with many alpha values and compared test MSE, then `LassoCV` with 5-fold cross-validation.
+**First version**
+
+1. Kept only rows with a known `SalePrice` and one-hot encoded the text columns.
+2. Split 70% training / 30% testing, `random_state=42`.
+3. Trained `LinearRegression`, then tried `Lasso` with many alpha values and `LassoCV`.
+
+**Improved version**
+
+1. **Feature engineering:** `HouseAge` and `RemodAge` (years before 2010, when the houses were sold), a `Remodeled` flag, `LogLotArea` (lot area is very skewed), a `HasBsmt` flag, and `MSSubClass` treated as a category instead of a number.
+2. **Log target:** the model predicts `log(SalePrice)`, because prices are right-skewed; predictions are converted back with `exp`.
+3. **Gradient Boosting:** `GradientBoostingRegressor` (600 trees, learning rate 0.03, depth 3) can learn non-linear patterns a straight line cannot.
+4. **Cross-validation:** 5-fold CV to check the score does not depend on one lucky split.
 
 ## Results
 
-| Model | Test R² |
-| --- | --- |
-| Linear Regression | **0.629** (training R² 0.606) |
-| Lasso, alpha = 0.37 | 0.629 |
+| Model | Test R² | MAE |
+| --- | --- | --- |
+| Linear Regression (first version) | 0.629 | about $33,500 |
+| Lasso, alpha = 0.37 | 0.629 | |
+| Linear Regression + new features + log target | 0.746 | about $25,700 |
+| **Gradient Boosting + new features + log target** | **0.862** (adjusted 0.845) | **about $20,600** |
 
-The model explains about 63% of the variation in sale prices. Training and test scores are close, so it is not overfitting; it is **underfitting**, because this reduced dataset leaves out strong price signals such as living area, overall quality and neighbourhood.
+5-fold cross-validation R² for the final model: **0.808** (folds from 0.71 to 0.85).
 
-![Lasso alpha vs test MSE](images/lasso-alpha-vs-mse.png)
+**What this means:** the final model explains about 86% of the variation in sale prices on the test data, and is off by about $20,600 on average. Training R² is 0.936, higher than test R², so the model fits the training houses more closely than new ones (some overfitting), but the cross-validation score confirms a real improvement over the first version.
 
-## Next steps
+![Top 10 features](images/feature-importance.png)
 
-- Use the full Kaggle dataset with living area, overall quality and neighbourhood
-- Predict `log(SalePrice)` to handle the skewed prices
-- Compare with Ridge, Random Forest and Gradient Boosting using cross-validation
+House age, basement size and lot size matter most.
+
+## Limitations and next steps
+
+- The dataset is a reduced version without strong price signals such as living area, overall quality and neighbourhood. Adding them would likely help most.
+- Tune Gradient Boosting with a grid search and compare with Random Forest and XGBoost.
 
 ## How to run
 
