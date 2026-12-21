@@ -8,6 +8,12 @@ Regression projects from my BCA (AI & ML) studies, built with Python, pandas and
 | [Insurance Cost Prediction](insurance-cost-prediction) | Yearly medical insurance charges | Linear Regression + interaction feature | **0.900** |
 | [House Price Prediction](house-price-prediction) | House sale price | Gradient Boosting | **0.862** (up from 0.629) |
 
+Classification:
+
+| Project | What it predicts | Best model | Test accuracy |
+| --- | --- | --- | --- |
+| [Credit Wise Loan System](credit-wise-loan-system) | Whether a loan is approved | Logistic Regression + engineered features | **0.880** (F1 0.810) |
+
 R² is the share of the variation in the target that the model explains on unseen test data (1.0 would be perfect).
 
 ## Highlights
