@@ -25,4 +25,4 @@ Naive Bayes had the best precision on the original features. After feature engin
 
 ## Dataset
 
-The notebook reads `loan_approval_data.csv`. Put that file in this folder before running the notebook.
+`loan_approval_data.csv` (1,000 loan applications, 20 columns) is in this folder, so the notebook runs as is.
